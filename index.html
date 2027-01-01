@@ -40,7 +40,7 @@ svg{display:block}
 .brand{display:flex;align-items:center;gap:9px;min-height:44px;font:700 11px/1 Orbitron,sans-serif;letter-spacing:.09em;color:var(--white);text-transform:uppercase}
 .brand img{width:32px;height:32px;object-fit:contain;border-radius:6px}
 .lang{display:flex;border:1px solid var(--hair);border-radius:7px;overflow:hidden;background:rgba(6,10,20,.45);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.lang button{padding:7px 10px;min-width:44px;min-height:40px;font:700 11px/1 Orbitron,sans-serif;letter-spacing:.05em;color:var(--muted)}
+.lang button{padding:7px 10px;min-width:44px;min-height:44px;font:700 11px/1 Orbitron,sans-serif;letter-spacing:.05em;color:var(--muted)}
 .lang button[aria-pressed=true]{background:var(--white);color:#07101f}
 
 /* hero: the photo rises out of the night sky, the name sits across its base */
@@ -308,7 +308,7 @@ html[lang=es] .act--ai{order:-2}html[lang=es] [data-wa]{order:-1}
   function sendForm(){
     fetch('https://sharkitect-solutions.app.n8n.cloud/webhook/card-lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
       firstname:document.getElementById('firstname').value,lastname:document.getElementById('lastname').value,email:document.getElementById('email').value,
-      phone:document.getElementById('phone').value,company:document.getElementById('company').value,sms_optin:document.getElementById('consent').checked,
+      phone:document.getElementById('phone').value,company:document.getElementById('company').value,sms_optin:document.getElementById('consent').checked,lang:lang,
       company_site:document.getElementById('company_site').value,'cf-turnstile-response':tsToken
     })}).then(function(r){
       if(!r.ok)throw new Error('status '+r.status);
